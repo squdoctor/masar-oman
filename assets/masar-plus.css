@@ -1,0 +1,77 @@
+/* Masar Oman — app shell extras (bottom tab bar, "More" sheet, trip tools, toast). Uses the existing brand tokens. */
+.mp-ic{width:22px;height:22px;flex:none}
+
+/* ---------- floating bottom tab bar (phones & tablets) ---------- */
+#mp-bar{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:900;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;
+  border-radius:24px;background:color-mix(in srgb,var(--brand-burgundy-deep,#4A2230) 94%,transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  box-shadow:0 14px 34px rgba(48,22,32,.32),inset 0 1px 0 rgba(255,255,255,.08);max-width:560px;margin-inline:auto}
+html[data-theme="dark"] #mp-bar{background:rgba(24,30,38,.92);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 1px #2f3842}
+.mp-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 2px;border:0;border-radius:18px;
+  background:transparent;color:rgba(248,242,234,.74);font:600 11px/1.2 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  transition:background .2s,color .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.mp-tab:hover{color:#fff}
+.mp-tab:active{transform:scale(.94)}
+.mp-tab.on{color:#3a1a24;background:linear-gradient(135deg,var(--brand-gold,#D9AD7B),#e9c79c)}
+html[data-theme="dark"] .mp-tab.on{color:#1b1216;background:linear-gradient(135deg,#E5A04B,#f0c07f)}
+.mp-tab:focus-visible{outline:2px solid var(--brand-gold,#D9AD7B);outline-offset:2px}
+.mp-badge{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--brand-copper,#AC7250);color:#fff;font:700 11px/18px system-ui;text-align:center}
+.mp-tab.on .mp-badge{background:var(--brand-burgundy-deep,#4A2230)}
+.mp-tab.mp-orb{justify-self:center;width:56px;height:56px;min-height:0;margin-top:-24px;padding:0;border-radius:50%;color:#2A0F18;background:radial-gradient(circle at 30% 25%,#f6dcb7,#D9AD7B 45%,#A06848);box-shadow:0 10px 26px rgba(172,114,80,.5),0 0 0 5px var(--sand,#F8F2EA)}
+.mp-tab.mp-orb .mp-ic{width:26px;height:26px}
+.mp-tab.mp-orb.on{color:#2A0F18;background:radial-gradient(circle at 30% 25%,#fff1db,#e9c79c 45%,#AC7250)}
+html[data-theme="dark"] .mp-tab.mp-orb{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 5px #151B23}
+#mp-bar{border-radius:30px;overflow:visible}
+html.mp-has-bar body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+@media (min-width:1024px){#mp-bar{display:none}html.mp-has-bar body{padding-bottom:0}}
+@media print{#mp-bar,#mp-sheet,#mp-toast{display:none!important}}
+
+/* ---------- "More" bottom sheet ---------- */
+html.mp-lock,html.mp-lock body{overflow:hidden}
+#mp-sheet{position:fixed;inset:0;z-index:1000}
+#mp-sheet .mp-scrim{position:absolute;inset:0;background:rgba(20,10,14,.45);opacity:0;transition:opacity .2s}
+#mp-sheet .mp-panel{position:absolute;inset-inline:0;bottom:0;max-height:82vh;overflow:auto;padding:8px 18px calc(22px + env(safe-area-inset-bottom));
+  border-radius:26px 26px 0 0;background:var(--ms-surface,#fff);color:var(--ink);box-shadow:0 -18px 40px rgba(0,0,0,.25);transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);max-width:640px;margin-inline:auto}
+#mp-sheet.on .mp-scrim{opacity:1}#mp-sheet.on .mp-panel{transform:none}
+.mp-grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.mp-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mp-sheet-head h2{font:700 19px/1.3 "Reem Kufi","IBM Plex Sans Arabic",sans-serif;color:var(--petrol)}
+.mp-x{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.mp-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.mp-acts>*{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;border:1px solid var(--line);background:var(--ms-surface-2,#FBF7F1);
+  color:var(--petrol);font:600 13px/1.3 "IBM Plex Sans Arabic",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.mp-acts>*:hover{border-color:var(--brand-gold)}
+.mp-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mp-links a{display:block;padding:12px 14px;border-radius:14px;background:var(--sand);color:var(--ink);font:600 14px/1.35 "IBM Plex Sans Arabic",sans-serif;text-decoration:none}
+.mp-links a:hover,.mp-links a:focus-visible{background:var(--sand-200)}
+@media (prefers-reduced-motion:reduce){#mp-sheet .mp-panel,#mp-sheet .mp-scrim,.mp-tab{transition:none}}
+
+/* ---------- trip tools page ---------- */
+html.mp-on-tools #main>:not(#mp-root){display:none!important}
+.mp-tools .mp-card{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--ms-surface,#fff);box-shadow:var(--ms-shadow)}
+.mp-tools .ev-h2{display:flex;align-items:center;gap:10px}
+.mp-tools .ev-h2 .mp-ic{color:var(--brand-copper)}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.mp-f{display:flex;flex-direction:column;gap:6px;font:600 13px/1.4 "IBM Plex Sans Arabic",sans-serif;color:var(--ink-soft)}
+.mp-f small{font-weight:400;color:var(--ink-soft)}
+.mp-f .mo-input{width:100%;min-height:44px}
+.mp-chk{display:flex;align-items:center;gap:8px;align-self:end;min-height:44px;font:600 14px "IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
+.mp-chk input{width:20px;height:20px;accent-color:var(--brand-burgundy)}
+.mp-out{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 26px;margin-top:18px;padding:16px;border-radius:18px;background:var(--sand)}
+.mp-out small{display:block;color:var(--ink-soft);font-size:12px}
+.mp-out b{font:700 18px/1.3 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mp-out .mp-big b{font-size:24px;color:var(--petrol)}
+.mp-use{margin-inline-start:auto}
+.mp-bud ul{list-style:none;margin:0;padding:0;flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 20px}
+.mp-bud li{display:flex;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.mp-bud li b{font-size:15px}
+.mp-row{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 100%}
+.mp-row .mo-btn{display:inline-flex;align-items:center;gap:8px}
+.mp-row .mp-ic{width:18px;height:18px}
+
+/* ---------- toast & offline ---------- */
+#mp-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:1100;transform:translate(-50%,20px);max-width:min(92vw,440px);padding:10px 16px;border-radius:14px;
+  background:#2a1a20;color:#fff;font:600 14px/1.45 "IBM Plex Sans Arabic",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#mp-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:1024px){#mp-toast{bottom:24px}}
+html.mp-offline header{box-shadow:inset 0 -3px 0 var(--warn)}

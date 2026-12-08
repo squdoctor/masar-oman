@@ -1,0 +1,86 @@
+/* =====================================================================
+   مسار عُمان — نظام التصميم «ميراث» (Mirath) v1 · Design tokens
+   Identity kept: burgundy · copper · champagne gold on ivory sand.
+   One file, used by the preview (/preview) and the live-site layer.
+   ===================================================================== */
+:root {
+  /* — Brand ramps — */
+  --mo-burgundy-950: #2A0F18; --mo-burgundy-900: #3A1622; --mo-burgundy-800: #4A2230;
+  --mo-burgundy-700: #5E2A3A; --mo-burgundy-600: #713849; --mo-burgundy-500: #8A4A5D; --mo-burgundy-100: #F3E4E8;
+  --mo-copper-700: #8E5A3D; --mo-copper-600: #A06848; --mo-copper-500: #AC7250; --mo-copper-300: #CF9E7E;
+  --mo-gold-500: #D9AD7B; --mo-gold-300: #EBD3B0; --mo-gold-100: #F7EBDA;
+  --mo-ivory: #FBF7F1; --mo-sand-50: #F8F2EA; --mo-sand-100: #F1E7DA; --mo-sand-200: #E9DAC6; --mo-sand-300: #E0CBB0;
+  /* — Nature accents (semantic only: map categories, statuses) — */
+  --mo-sea: #2F6B80; --mo-wadi: #3F7D63; --mo-dune: #C8843E; --mo-mountain: #6C5A7A; --mo-heritage: #A06848; --mo-reserve: #4F7A3A;
+  --mo-ok: #2E6B4A; --mo-warn: #9A5A1C; --mo-danger: #A23B3B; --mo-info: #2F5E72;
+
+  /* — Semantic (light) — */
+  --bg: var(--mo-sand-50); --bg-2: var(--mo-ivory); --surface: #FFFFFF; --surface-2: #FBF7F1; --surface-3: var(--mo-sand-100);
+  --ink: #2A1F24; --ink-2: #5E4D53; --ink-3: #8C7A7F; --line: #E8D9C4; --line-2: #F0E5D6;
+  --brand: var(--mo-burgundy-600); --brand-strong: var(--mo-burgundy-800); --on-brand: #FFFFFF;
+  --accent: var(--mo-copper-500); --accent-soft: var(--mo-gold-100); --gold: var(--mo-gold-500);
+  --scrim: rgba(28, 12, 18, .5); --glass: rgba(255, 255, 255, .72); --glass-line: rgba(255, 255, 255, .55);
+  --focus: 0 0 0 3px color-mix(in srgb, var(--mo-gold-500) 70%, transparent);
+
+  /* — Type — */
+  --font-ui: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+  --font-serif: "Amiri", "Cormorant Garamond", Georgia, serif;
+  --fs-xs: .75rem; --fs-sm: .8125rem; --fs-md: .9375rem; --fs-lg: 1.0625rem; --fs-xl: 1.25rem;
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem); --fs-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem); --fs-hero: clamp(2.25rem, 1.5rem + 3.6vw, 4rem);
+
+  /* — Space (4-pt) — */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --gutter: clamp(16px, 4vw, 32px); --maxw: 1200px;
+
+  /* — Shape — */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 18px; --r-lg: 24px; --r-xl: 32px; --r-pill: 999px;
+
+  /* — Elevation (warm-tinted) — */
+  /* layered, warm-tinted light: a tight contact shadow + a soft ambient one */
+  --sh-1: 0 1px 1px rgba(74, 34, 48, .04), 0 2px 6px -1px rgba(74, 34, 48, .06), 0 8px 20px -8px rgba(74, 34, 48, .08);
+  --sh-2: 0 1px 2px rgba(74, 34, 48, .05), 0 8px 18px -6px rgba(74, 34, 48, .12), 0 24px 40px -18px rgba(74, 34, 48, .14);
+  --sh-3: 0 2px 4px rgba(74, 34, 48, .06), 0 18px 36px -10px rgba(74, 34, 48, .2), 0 40px 70px -30px rgba(74, 34, 48, .25);
+  --hi: inset 0 1px 0 rgba(255, 255, 255, .7);   /* top highlight on raised surfaces */
+  --sh-glow: 0 10px 30px rgba(172, 114, 80, .45);
+
+  /* — Motion «ميراث» — calm like a desert dune, precise like a khanjar engraving.
+       Durations: feedback < 100ms · micro 160 · small 240 · page 340 · large 480 · ambient 700+.
+       Enter = decelerate (arrives softly). Exit = accelerate (leaves quickly, ~70% of enter).
+       Spring = only for things the user "throws" or "catches" (sheets, hearts, badges). */
+  --dur-1: 90ms; --dur-2: 160ms; --dur-3: 240ms; --dur-4: 340ms; --dur-5: 480ms; --dur-6: 720ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(.05, .7, .1, 1);
+  --ease-exit: cubic-bezier(.3, 0, .8, .15);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-soft-spring: cubic-bezier(.22, 1.25, .36, 1);
+  /* Masar signature curves */
+  --ease-wadi: cubic-bezier(.65, 0, .35, 1);   /* a winding road: anything that travels (camera, route, fly-to) */
+  --ease-dune: cubic-bezier(.16, 1, .3, 1);    /* settles like sand: arrivals */
+  --ease-wave: cubic-bezier(.37, 0, .63, 1);   /* sea swell: the few ambient loops */
+  --stagger: 45ms; --stagger-max: 360ms;
+  --dist-1: 6px; --dist-2: 14px; --dist-3: 24px;
+  --press-scale: .96;
+  /* legacy aliases used by components */
+  --ease: var(--ease-standard); --ease-out: var(--ease-enter);
+  --t-fast: var(--dur-2); --t-med: var(--dur-3); --t-slow: var(--dur-4);
+
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #12161C; --bg-2: #161B22; --surface: #1C222B; --surface-2: #212833; --surface-3: #283140;
+  --ink: #F4EEE7; --ink-2: #CBBFB5; --ink-3: #978C84; --line: #313946; --line-2: #262D38;
+  --brand: #C9798E; --brand-strong: #E3A3B4; --on-brand: #1A0D12;
+  --accent: #E0A47E; --accent-soft: #2E2520; --gold: #E5B884;
+  --scrim: rgba(0, 0, 0, .6); --glass: rgba(28, 34, 43, .74); --glass-line: rgba(255, 255, 255, .08);
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .35), 0 6px 16px -6px rgba(0, 0, 0, .45); --sh-2: 0 10px 28px -8px rgba(0, 0, 0, .55); --sh-3: 0 26px 60px -16px rgba(0, 0, 0, .7);
+  --hi: inset 0 1px 0 rgba(255, 255, 255, .05);
+  --mo-ok: #7CCB9C; --mo-warn: #F0B56A; --mo-danger: #F08A8A; --mo-info: #8EC3D6;
+  color-scheme: dark;
+}
+/* Reduced motion: system setting (unless the user chose "full" in Settings) or the in-app setting.
+   Movement is removed; short opacity fades stay so changes are still perceivable. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 120ms; --dur-4: 120ms; --dur-5: 120ms; --dur-6: 0ms; --stagger: 0ms; --dist-1: 0px; --dist-2: 0px; --dist-3: 0px; --press-scale: 1; }
+}
+:root[data-motion="reduce"] { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 120ms; --dur-4: 120ms; --dur-5: 120ms; --dur-6: 0ms; --stagger: 0ms; --dist-1: 0px; --dist-2: 0px; --dist-3: 0px; --press-scale: 1; }
