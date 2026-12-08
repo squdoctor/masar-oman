@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "مسار عُمان | MASAR OMAN",
+  "short_name": "مسار عُمان",
+  "description": "دليل السفر والمغامرة وخدمات الطريق في سلطنة عُمان — الخريطة التفاعلية، المحميات، المسارات، ومخطط الرحلة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F2EA",
+  "theme_color": "#4A2230",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    { "src": "public/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "public/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "public/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الخريطة", "short_name": "الخريطة", "url": "./#/map", "icons": [{ "src": "public/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "رحلتي", "short_name": "رحلتي", "url": "./#/trip", "icons": [{ "src": "public/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "أدوات الرحلة", "short_name": "الأدوات", "url": "./classic.html#tools", "icons": [{ "src": "public/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
